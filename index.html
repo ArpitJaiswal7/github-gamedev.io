@@ -2075,6 +2075,10 @@
 
   <!-- Full-Screen Page 2 Overlay (Game Dev Snake Pipeline) -->
   <div id="pipeline-overlay" style="z-index: 9990;" class="hidden fixed inset-0 bg-[#070b12] flex flex-col overscroll-none">
+    <button type="button" onclick="setActivePageView('portfolio')" style="z-index: 9999;" class="fixed top-4 left-4 px-3.5 py-2 rounded-full bg-slate-900/90 hover:bg-amber-400 text-slate-100 hover:text-slate-950 border border-slate-700 hover:border-amber-400 backdrop-blur-md font-display font-bold text-xs flex items-center gap-1.5 shadow-xl transition-all cursor-pointer">
+      <span>←</span>
+      <span>Back to Portfolio</span>
+    </button>
     <iframe id="pipeline-iframe" title="Game Dev Pipeline — Skeletal Spine" class="w-full h-full border-0" loading="lazy"></iframe>
   </div>
 
