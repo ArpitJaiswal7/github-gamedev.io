@@ -47,7 +47,7 @@
       width: 100%;
       max-width: 1400px;
       margin: 0 auto;
-      padding: 20px 10px 44px;
+      padding: 20px 10px 110px;
       display: flex;
       justify-content: center;
     }
@@ -260,8 +260,12 @@
       "Churn",
       "DAU",
       "LTV",
-      "eCPI",
-      "ROAS"
+      "CPI",
+      "ROAS",
+      "ARPDAU",
+      "eCPM",
+      "D1 / D7 / D30",
+      "Crash-Free %"
     ];
 
     const SVG_NS = "http://www.w3.org/2000/svg";
@@ -726,16 +730,18 @@
           fill: "#34d399"
         }, nodeG);
 
-        const spurLen = 70 + (1 - tn.progress) * 34;
-        const pillH = 46;
-        const padX = 28;
+        const spurLen = 135 + ((tn.i % 3) * 58);
+        const pillH = 44;
+        const padX = 26;
         const endX = tn.x + tn.labelSide * spurLen;
+        const arcOffset = (tn.i % 2 === 0 ? -16 : 16);
 
         el("path", {
-          d: `M ${tn.x + tn.labelSide * (r + 1)} ${tn.y} Q ${tn.x + tn.labelSide * (spurLen * 0.5)} ${tn.y - 8}, ${endX} ${tn.y}`,
+          d: `M ${tn.x + tn.labelSide * (r + 1)} ${tn.y} C ${tn.x + tn.labelSide * (spurLen * 0.35)} ${tn.y + arcOffset}, ${tn.x + tn.labelSide * (spurLen * 0.7)} ${tn.y - arcOffset}, ${endX} ${tn.y}`,
           fill: "none",
           stroke: "#34d399",
           "stroke-width": "2.8",
+          "stroke-dasharray": tn.i % 2 === 1 ? "7 4" : "none",
           opacity: "0.88"
         }, nodeG);
 
