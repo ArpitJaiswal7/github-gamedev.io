@@ -2041,6 +2041,28 @@
     #floating-page-pill:hover .pill-breathe {
       animation-play-state: paused;
     }
+    @keyframes arrowNudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-4px); }
+    }
+    @keyframes backGlow {
+      0%, 100% {
+        box-shadow: 0 5px 0 #b45309, 0 12px 24px -4px rgba(245, 158, 11, 0.35);
+      }
+      50% {
+        box-shadow: 0 5px 0 #b45309, 0 14px 30px 0 rgba(245, 158, 11, 0.6);
+      }
+    }
+    .back-portfolio-btn {
+      animation: backGlow 2.8s ease-in-out infinite;
+    }
+    .back-portfolio-btn:hover .back-arrow-icon {
+      animation: arrowNudge 0.7s ease-in-out infinite;
+    }
+    .back-portfolio-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #b45309, 0 6px 14px -2px rgba(245, 158, 11, 0.35) !important;
+    }
   </style>
 
   <!-- Floating Center 2-Page Switcher Pill + Hover Previews -->
@@ -2075,9 +2097,14 @@
 
   <!-- Full-Screen Page 2 Overlay (Game Dev Snake Pipeline) -->
   <div id="pipeline-overlay" style="z-index: 9990;" class="hidden fixed inset-0 bg-[#070b12] flex flex-col overscroll-none">
-    <button type="button" onclick="setActivePageView('portfolio')" style="z-index: 9999;" class="fixed top-4 left-4 px-3.5 py-2 rounded-full bg-slate-900/90 hover:bg-amber-400 text-slate-100 hover:text-slate-950 border border-slate-700 hover:border-amber-400 backdrop-blur-md font-display font-bold text-xs flex items-center gap-1.5 shadow-xl transition-all cursor-pointer">
-      <span>←</span>
-      <span>Back to Portfolio</span>
+    <button type="button" onclick="setActivePageView('portfolio')" style="z-index: 9999;" class="back-portfolio-btn group fixed top-4 left-4 sm:top-5 sm:left-5 px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-400 text-amber-950 border-2 border-amber-500 font-display font-bold text-sm flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer overflow-hidden">
+      <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/35 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 pointer-events-none"></span>
+      <span class="back-arrow-icon inline-flex items-center justify-center w-6 h-6 rounded-xl bg-amber-950 text-amber-300 text-sm font-black shadow-inner">←</span>
+      <span class="flex items-center gap-1.5 tracking-tight">
+        <span>🏠</span>
+        <span>Back to Portfolio</span>
+      </span>
+      <span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping opacity-75"></span>
     </button>
     <iframe id="pipeline-iframe" title="Game Dev Pipeline — Skeletal Spine" class="w-full h-full border-0" loading="lazy"></iframe>
   </div>
