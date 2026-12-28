@@ -492,12 +492,13 @@
           transform: `translate(${anchorPt.x.toFixed(1)}, ${anchorPt.y.toFixed(1)})`
         }, gVertPhase);
 
-        el("path", {
-          d: "M -44 -10 C -25 -22, 25 -22, 44 -10 C 50 0, 50 7, 41 14 C 22 22, -22 22, -41 14 C -50 7, -50 0, -44 -10 Z",
+        el("circle", {
+          cx: 0,
+          cy: 0,
+          r: 35,
           fill: "var(--bone)",
           stroke: "var(--bone-dark)",
-          "stroke-width": "2",
-          transform: `rotate(${anchorAngle.toFixed(1)})`
+          "stroke-width": "2"
         }, vG);
 
         el("circle", {
@@ -700,11 +701,10 @@
         const r = 21 * scale;
         const nodeG = el("g", { class: "tail-node", "data-phase": "growth" }, gTail);
 
-        el("ellipse", {
+        el("circle", {
           cx: tn.x,
           cy: tn.y,
-          rx: 32 * scale,
-          ry: 13 * scale,
+          r: 27 * scale,
           fill: "var(--bone)",
           stroke: "var(--bone-dark)",
           "stroke-width": "1.6"
