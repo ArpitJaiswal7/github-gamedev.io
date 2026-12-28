@@ -2067,6 +2067,13 @@
 
   <!-- Floating Center 2-Page Switcher Pill + Hover Previews -->
   <nav id="floating-page-pill" aria-label="Page Switcher" style="z-index: 9999;" class="fixed bottom-4 left-4 sm:left-1/2 sm:-translate-x-1/2 sm:bottom-6">
+    <!-- Periodic Prompt Bubble (no hover needed; hidden on hover or when Pipeline is open) -->
+    <button id="pill-nudge-bubble" type="button" onclick="setActivePageView('pipeline')" class="opacity-0 pointer-events-none translate-y-2 transition-all duration-300 ease-out absolute bottom-full mb-3 left-0 sm:left-1/2 sm:-translate-x-1/2 px-3.5 py-1.5 rounded-full bg-slate-900 dark:bg-amber-400 text-amber-300 dark:text-slate-950 border border-amber-400/70 dark:border-amber-600 shadow-xl font-display font-bold text-xs whitespace-nowrap flex items-center gap-1.5 cursor-pointer">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 dark:bg-emerald-700 animate-ping"></span>
+      <span id="pill-nudge-text">How do I build a game?</span>
+      <span aria-hidden="true">→</span>
+    </button>
+
     <div class="pill-breathe relative flex items-center gap-1 p-1.5 rounded-full bg-[#FDFBF7]/95 dark:bg-slate-900/95 backdrop-blur-md border-2 border-[#D9C8B4] dark:border-slate-700 shadow-2xl">
       <div class="relative group">
         <!-- Portfolio Image-Only Hover Preview -->
@@ -3047,6 +3054,8 @@
     lucide.createIcons();
 
     // ================= FLOATING CENTER PILL (PORTFOLIO <-> PIPELINE) =================
+    let isPipelineOpen = false;
+
     function setActivePageView(view) {
       const overlay = document.getElementById('pipeline-overlay');
       const iframe = document.getElementById('pipeline-iframe');
@@ -3061,6 +3070,8 @@
       const themeAsideEl = document.querySelector('aside[aria-label="Theme mode switcher"]');
 
       if (view === 'pipeline') {
+        isPipelineOpen = true;
+        hidePillNudge();
         if (!iframe.getAttribute('src')) {
           iframe.setAttribute('src', 'game_dev_snake_pipeline.html');
         }
@@ -3075,6 +3086,7 @@
         btnPortfolio.classList.remove(...activeClasses);
         btnPortfolio.classList.add(...inactiveClasses);
       } else {
+        isPipelineOpen = false;
         overlay.classList.add('hidden');
         document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
@@ -3087,6 +3099,53 @@
         btnPipeline.classList.add(...inactiveClasses);
       }
     }
+
+    // Periodic nudge bubble above pill (every ~12s, stays ~4.5s)
+    const PILL_NUDGE_MESSAGES = [
+      'How do I build a game?',
+      'See my full game dev lifecycle',
+      'How I take a game from idea to LiveOps',
+      'Curious how I ship & scale games?'
+    ];
+    let nudgeIdx = 0;
+    let isPillHovered = false;
+    let nudgeHideTimer = null;
+
+    function showPillNudge() {
+      const bubble = document.getElementById('pill-nudge-bubble');
+      const textEl = document.getElementById('pill-nudge-text');
+      if (!bubble || !textEl || isPipelineOpen || isPillHovered) return;
+
+      textEl.textContent = PILL_NUDGE_MESSAGES[nudgeIdx % PILL_NUDGE_MESSAGES.length];
+      nudgeIdx++;
+      bubble.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      bubble.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+
+      clearTimeout(nudgeHideTimer);
+      nudgeHideTimer = setTimeout(hidePillNudge, 4500);
+    }
+
+    function hidePillNudge() {
+      const bubble = document.getElementById('pill-nudge-bubble');
+      if (!bubble) return;
+      clearTimeout(nudgeHideTimer);
+      bubble.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+      bubble.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+    }
+
+    const floatingPillNav = document.getElementById('floating-page-pill');
+    if (floatingPillNav) {
+      floatingPillNav.addEventListener('mouseenter', () => {
+        isPillHovered = true;
+        hidePillNudge();
+      });
+      floatingPillNav.addEventListener('mouseleave', () => {
+        isPillHovered = false;
+      });
+    }
+
+    setTimeout(showPillNudge, 1800);
+    setInterval(showPillNudge, 12000);
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
