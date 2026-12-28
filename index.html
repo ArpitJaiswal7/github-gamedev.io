@@ -2024,6 +2024,64 @@
     </button>
   </aside>
 
+  <!-- Floating Center 2-Page Switcher Pill + Hover Preview -->
+  <nav id="floating-page-pill" aria-label="Page Switcher" class="fixed bottom-4 left-4 sm:left-1/2 sm:-translate-x-1/2 sm:bottom-6 z-50">
+    <div class="relative flex items-center gap-1 p-1.5 rounded-full bg-[#FDFBF7]/95 dark:bg-slate-900/95 backdrop-blur-md border-2 border-[#D9C8B4] dark:border-slate-700 shadow-2xl">
+      <button id="pill-btn-portfolio" type="button" onclick="setActivePageView('portfolio')" class="px-3 sm:px-4 py-2 rounded-full font-display font-bold text-xs flex items-center gap-1.5 bg-amber-400 text-amber-950 shadow-sm transition-all cursor-pointer whitespace-nowrap">
+        <span>🏠</span>
+        <span>Portfolio</span>
+      </button>
+
+      <div class="relative group">
+        <!-- Hover Preview Card -->
+        <div role="tooltip" class="hidden sm:block opacity-0 pointer-events-none translate-y-2 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 transition-all duration-200 ease-out absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-80 rounded-2xl bg-[#070b12] text-slate-100 border border-slate-700/80 shadow-2xl overflow-hidden">
+          <!-- Mini Animated Skeletal Spine Visual -->
+          <div class="relative h-24 px-4 py-3 bg-gradient-to-br from-[#0b1322] via-[#070b12] to-[#111827] border-b border-slate-800 flex flex-col justify-between overflow-hidden">
+            <div class="flex items-center justify-between text-[11px] font-mono text-sky-400">
+              <span class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>INTERACTIVE FLOW</span>
+              </span>
+              <span class="text-amber-400">Skeletal Spine</span>
+            </div>
+            <svg viewBox="0 0 280 42" class="w-full h-10 overflow-visible" aria-hidden="true">
+              <path d="M 16 26 Q 60 6, 104 24 T 192 20 T 264 16" fill="none" stroke="#e8e2d4" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
+              <circle cx="16" cy="26" r="5" fill="#38bdf8" />
+              <circle cx="78" cy="17" r="4.5" fill="#e8e2d4" />
+              <circle cx="140" cy="25" r="5" fill="#f59e0b" />
+              <circle cx="202" cy="18" r="4.5" fill="#e8e2d4" />
+              <circle cx="264" cy="16" r="5.5" fill="#10b981" />
+            </svg>
+          </div>
+          <div class="p-3 space-y-1">
+            <div class="font-display font-bold text-xs text-white flex items-center justify-between">
+              <span>🐍 Game Dev Pipeline</span>
+              <span class="text-[11px] text-amber-400 font-normal">Click to open →</span>
+            </div>
+            <p class="text-[11px] leading-relaxed text-slate-400">
+              Explore the interactive snake-spine breakdown from concept &amp; prototype to Unity polish &amp; ship.
+            </p>
+          </div>
+        </div>
+
+        <button id="pill-btn-pipeline" type="button" onclick="setActivePageView('pipeline')" class="px-3 sm:px-4 py-2 rounded-full font-display font-bold text-xs flex items-center gap-1.5 text-slate-700 dark:text-slate-200 hover:bg-amber-100/70 dark:hover:bg-slate-800 transition-all cursor-pointer whitespace-nowrap">
+          <span>🐍</span>
+          <span>Dev Pipeline</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+        </button>
+      </div>
+
+      <a href="game_dev_snake_pipeline.html" target="_blank" rel="noopener noreferrer" title="Open Dev Pipeline in new tab" class="w-8 h-8 rounded-full flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors text-xs shrink-0">
+        ↗
+      </a>
+    </div>
+  </nav>
+
+  <!-- Full-Screen Page 2 Overlay (Game Dev Snake Pipeline) -->
+  <div id="pipeline-overlay" class="hidden fixed inset-0 z-40 bg-[#070b12] flex flex-col">
+    <iframe id="pipeline-iframe" title="Game Dev Pipeline — Skeletal Spine" class="w-full h-full border-0" loading="lazy"></iframe>
+  </div>
+
 
   <script>
 // ================= THEME TOGGLE WITH VIEW TRANSITION ANIMATION =================
@@ -2960,6 +3018,48 @@
     initRandomBgIcons();
 
     lucide.createIcons();
+
+    // ================= FLOATING CENTER PILL (PORTFOLIO <-> PIPELINE) =================
+    function setActivePageView(view) {
+      const overlay = document.getElementById('pipeline-overlay');
+      const iframe = document.getElementById('pipeline-iframe');
+      const btnPortfolio = document.getElementById('pill-btn-portfolio');
+      const btnPipeline = document.getElementById('pill-btn-pipeline');
+      if (!overlay || !iframe || !btnPortfolio || !btnPipeline) return;
+
+      const activeClasses = ['bg-amber-400', 'text-amber-950', 'shadow-sm'];
+      const inactiveClasses = ['text-slate-700', 'dark:text-slate-200', 'hover:bg-amber-100/70', 'dark:hover:bg-slate-800'];
+
+      if (view === 'pipeline') {
+        if (!iframe.getAttribute('src')) {
+          iframe.setAttribute('src', 'game_dev_snake_pipeline.html');
+        }
+        overlay.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+
+        btnPipeline.classList.add(...activeClasses);
+        btnPipeline.classList.remove(...inactiveClasses);
+        btnPortfolio.classList.remove(...activeClasses);
+        btnPortfolio.classList.add(...inactiveClasses);
+      } else {
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+
+        btnPortfolio.classList.add(...activeClasses);
+        btnPortfolio.classList.remove(...inactiveClasses);
+        btnPipeline.classList.remove(...activeClasses);
+        btnPipeline.classList.add(...inactiveClasses);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const overlay = document.getElementById('pipeline-overlay');
+        if (overlay && !overlay.classList.contains('hidden')) {
+          setActivePageView('portfolio');
+        }
+      }
+    });
   </script>
   <!-- Website Telemetry & Visitor Monitor Engine -->
   <script src="telemetry.js"></script>
