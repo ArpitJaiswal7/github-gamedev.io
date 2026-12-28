@@ -2028,20 +2028,9 @@
   <nav id="floating-page-pill" aria-label="Page Switcher" class="fixed bottom-4 left-4 sm:left-1/2 sm:-translate-x-1/2 sm:bottom-6 z-50">
     <div class="relative flex items-center gap-1 p-1.5 rounded-full bg-[#FDFBF7]/95 dark:bg-slate-900/95 backdrop-blur-md border-2 border-[#D9C8B4] dark:border-slate-700 shadow-2xl">
       <div class="relative group">
-        <!-- Portfolio Hover Preview Card -->
-        <div role="tooltip" class="hidden sm:block opacity-0 pointer-events-none translate-y-2 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 transition-all duration-200 ease-out absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-80 rounded-2xl bg-[#FDFBF7] dark:bg-slate-900 text-slate-900 dark:text-slate-100 border-2 border-[#D9C8B4] dark:border-slate-700 shadow-2xl overflow-hidden">
-          <div class="relative aspect-video w-full bg-slate-100 dark:bg-slate-800 border-b border-[#D9C8B4] dark:border-slate-800 overflow-hidden">
-            <img src="assets/preview-portfolio.png" alt="Portfolio website preview" class="w-full h-full object-cover object-top" loading="lazy" />
-          </div>
-          <div class="p-3 space-y-1">
-            <div class="font-display font-bold text-xs flex items-center justify-between">
-              <span>🏠 Portfolio Showcase</span>
-              <span class="text-[11px] text-amber-600 dark:text-amber-400 font-semibold">Click to view →</span>
-            </div>
-            <p class="text-[11px] leading-relaxed text-slate-600 dark:text-slate-400">
-              Shipped games, interactive Unity labs, architecture blueprints &amp; resume.
-            </p>
-          </div>
+        <!-- Portfolio Image-Only Hover Preview -->
+        <div role="tooltip" class="hidden sm:block opacity-0 pointer-events-none translate-y-2 scale-95 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:scale-100 transition-all duration-300 ease-out absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-72 aspect-video rounded-2xl border-2 border-[#D9C8B4] dark:border-amber-400/50 shadow-2xl overflow-hidden bg-slate-900">
+          <img src="assets/preview-portfolio.png" alt="Portfolio preview" class="w-full h-full object-cover object-top scale-100 group-hover:scale-110 transition-transform duration-700 ease-out" loading="lazy" />
         </div>
 
         <button id="pill-btn-portfolio" type="button" onclick="setActivePageView('portfolio')" class="px-3 sm:px-4 py-2 rounded-full font-display font-bold text-xs flex items-center gap-1.5 bg-amber-400 text-amber-950 shadow-sm transition-all cursor-pointer whitespace-nowrap">
@@ -2051,20 +2040,9 @@
       </div>
 
       <div class="relative group">
-        <!-- Dev Pipeline Hover Preview Card -->
-        <div role="tooltip" class="hidden sm:block opacity-0 pointer-events-none translate-y-2 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 transition-all duration-200 ease-out absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-80 rounded-2xl bg-[#070b12] text-slate-100 border-2 border-slate-700/80 shadow-2xl overflow-hidden">
-          <div class="relative aspect-video w-full bg-[#070b12] border-b border-slate-800 overflow-hidden">
-            <img src="assets/preview-pipeline.png" alt="Game Dev Pipeline preview" class="w-full h-full object-cover object-center" loading="lazy" />
-          </div>
-          <div class="p-3 space-y-1">
-            <div class="font-display font-bold text-xs text-white flex items-center justify-between">
-              <span>🐍 Game Dev Pipeline</span>
-              <span class="text-[11px] text-amber-400 font-semibold">Click to explore →</span>
-            </div>
-            <p class="text-[11px] leading-relaxed text-slate-400">
-              Interactive snake-spine breakdown from concept &amp; prototype to Unity polish &amp; ship.
-            </p>
-          </div>
+        <!-- Dev Pipeline Image-Only Hover Preview -->
+        <div role="tooltip" class="hidden sm:block opacity-0 pointer-events-none translate-y-2 scale-95 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:scale-100 transition-all duration-300 ease-out absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-72 aspect-video rounded-2xl border-2 border-slate-700/90 dark:border-amber-400/50 shadow-2xl overflow-hidden bg-[#070b12]">
+          <img src="assets/preview-pipeline.png" alt="Dev Pipeline preview" class="w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-700 ease-out" loading="lazy" />
         </div>
 
         <button id="pill-btn-pipeline" type="button" onclick="setActivePageView('pipeline')" class="px-3 sm:px-4 py-2 rounded-full font-display font-bold text-xs flex items-center gap-1.5 text-slate-700 dark:text-slate-200 hover:bg-amber-100/70 dark:hover:bg-slate-800 transition-all cursor-pointer whitespace-nowrap">
