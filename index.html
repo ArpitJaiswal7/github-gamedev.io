@@ -2024,6 +2024,91 @@
     </button>
   </aside>
 
+  <style>
+    @keyframes pillBreathe {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(251, 191, 36, 0.25);
+      }
+      50% {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 24px 40px -10px rgba(0, 0, 0, 0.4), 0 0 18px 2px rgba(251, 191, 36, 0.35);
+      }
+    }
+    .pill-breathe {
+      animation: pillBreathe 3.2s ease-in-out infinite;
+    }
+    #floating-page-pill:hover .pill-breathe {
+      animation-play-state: paused;
+    }
+    @keyframes arrowNudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-4px); }
+    }
+    @keyframes backGlow {
+      0%, 100% {
+        box-shadow: 0 5px 0 #b45309, 0 12px 24px -4px rgba(245, 158, 11, 0.35);
+      }
+      50% {
+        box-shadow: 0 5px 0 #b45309, 0 14px 30px 0 rgba(245, 158, 11, 0.6);
+      }
+    }
+    .back-portfolio-btn {
+      animation: backGlow 2.8s ease-in-out infinite;
+    }
+    .back-portfolio-btn:hover .back-arrow-icon {
+      animation: arrowNudge 0.7s ease-in-out infinite;
+    }
+    .back-portfolio-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #b45309, 0 6px 14px -2px rgba(245, 158, 11, 0.35) !important;
+    }
+  </style>
+
+  <!-- Floating Center 2-Page Switcher Pill + Hover Previews -->
+  <nav id="floating-page-pill" aria-label="Page Switcher" style="z-index: 9999;" class="fixed bottom-4 left-4 sm:left-1/2 sm:-translate-x-1/2 sm:bottom-6">
+    <div class="pill-breathe relative flex items-center gap-1 p-1.5 rounded-full bg-[#FDFBF7]/95 dark:bg-slate-900/95 backdrop-blur-md border-2 border-[#D9C8B4] dark:border-slate-700 shadow-2xl">
+      <div class="relative group">
+        <!-- Portfolio Image-Only Hover Preview -->
+        <div role="button" tabindex="0" onclick="setActivePageView('portfolio')" class="hidden sm:block opacity-0 pointer-events-none translate-y-2 scale-95 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:scale-100 transition-all duration-300 ease-out absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-72 aspect-video rounded-2xl border-2 border-[#D9C8B4] dark:border-amber-400/50 shadow-2xl overflow-hidden bg-slate-900 cursor-pointer">
+          <img src="assets/preview-portfolio.png" alt="Portfolio preview" class="w-full h-full object-cover object-top scale-100 group-hover:scale-110 transition-transform duration-700 ease-out" loading="lazy" />
+        </div>
+
+        <button id="pill-btn-portfolio" type="button" onclick="setActivePageView('portfolio')" class="px-3 sm:px-4 py-2 rounded-full font-display font-bold text-xs flex items-center gap-1.5 bg-amber-400 text-amber-950 shadow-sm transition-all cursor-pointer whitespace-nowrap">
+          <span>🏠</span>
+          <span>Portfolio</span>
+        </button>
+      </div>
+
+      <div class="relative group">
+        <!-- Dev Pipeline Image-Only Hover Preview -->
+        <div role="button" tabindex="0" onclick="setActivePageView('pipeline')" class="hidden sm:block opacity-0 pointer-events-none translate-y-2 scale-95 group-hover:opacity-100 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:scale-100 transition-all duration-300 ease-out absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-72 aspect-video rounded-2xl border-2 border-slate-700/90 dark:border-amber-400/50 shadow-2xl overflow-hidden bg-[#070b12] cursor-pointer">
+          <img src="assets/preview-pipeline.png" alt="Dev Pipeline preview" class="w-full h-full object-cover object-center scale-100 group-hover:scale-110 transition-transform duration-700 ease-out" loading="lazy" />
+        </div>
+
+        <button id="pill-btn-pipeline" type="button" onclick="setActivePageView('pipeline')" class="px-3 sm:px-4 py-2 rounded-full font-display font-bold text-xs flex items-center gap-1.5 text-slate-700 dark:text-slate-200 hover:bg-amber-100/70 dark:hover:bg-slate-800 transition-all cursor-pointer whitespace-nowrap">
+          <span>🐍</span>
+          <span>Dev Pipeline</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Full-Screen Page 2 Overlay (Game Dev Snake Pipeline) -->
+  <div id="pipeline-overlay" style="z-index: 9990;" class="hidden fixed inset-0 bg-[#070b12] flex flex-col overscroll-none">
+    <button type="button" onclick="setActivePageView('portfolio')" style="z-index: 9999;" class="back-portfolio-btn group fixed top-4 left-4 sm:top-5 sm:left-5 px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-400 text-amber-950 border-2 border-amber-500 font-display font-bold text-sm flex items-center gap-2.5 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer overflow-hidden">
+      <span class="absolute inset-0 bg-gradient-to-r from-transparent via-white/35 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 pointer-events-none"></span>
+      <span class="back-arrow-icon inline-flex items-center justify-center w-6 h-6 rounded-xl bg-amber-950 text-amber-300 text-sm font-black shadow-inner">←</span>
+      <span class="flex items-center gap-1.5 tracking-tight">
+        <span>🏠</span>
+        <span>Back to Portfolio</span>
+      </span>
+      <span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping opacity-75"></span>
+    </button>
+    <iframe id="pipeline-iframe" title="Game Dev Pipeline — Skeletal Spine" class="w-full h-full border-0" loading="lazy"></iframe>
+  </div>
+
 
   <script>
 // ================= THEME TOGGLE WITH VIEW TRANSITION ANIMATION =================
@@ -2960,6 +3045,57 @@
     initRandomBgIcons();
 
     lucide.createIcons();
+
+    // ================= FLOATING CENTER PILL (PORTFOLIO <-> PIPELINE) =================
+    function setActivePageView(view) {
+      const overlay = document.getElementById('pipeline-overlay');
+      const iframe = document.getElementById('pipeline-iframe');
+      const btnPortfolio = document.getElementById('pill-btn-portfolio');
+      const btnPipeline = document.getElementById('pill-btn-pipeline');
+      if (!overlay || !iframe || !btnPortfolio || !btnPipeline) return;
+
+      const activeClasses = ['bg-amber-400', 'text-amber-950', 'shadow-sm'];
+      const inactiveClasses = ['text-slate-700', 'dark:text-slate-200', 'hover:bg-amber-100/70', 'dark:hover:bg-slate-800'];
+
+      const headerEl = document.querySelector('header');
+      const themeAsideEl = document.querySelector('aside[aria-label="Theme mode switcher"]');
+
+      if (view === 'pipeline') {
+        if (!iframe.getAttribute('src')) {
+          iframe.setAttribute('src', 'game_dev_snake_pipeline.html');
+        }
+        overlay.classList.remove('hidden');
+        document.documentElement.style.overflow = 'hidden';
+        document.body.style.overflow = 'hidden';
+        if (headerEl) headerEl.style.visibility = 'hidden';
+        if (themeAsideEl) themeAsideEl.style.visibility = 'hidden';
+
+        btnPipeline.classList.add(...activeClasses);
+        btnPipeline.classList.remove(...inactiveClasses);
+        btnPortfolio.classList.remove(...activeClasses);
+        btnPortfolio.classList.add(...inactiveClasses);
+      } else {
+        overlay.classList.add('hidden');
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+        if (headerEl) headerEl.style.visibility = '';
+        if (themeAsideEl) themeAsideEl.style.visibility = '';
+
+        btnPortfolio.classList.add(...activeClasses);
+        btnPortfolio.classList.remove(...inactiveClasses);
+        btnPipeline.classList.remove(...activeClasses);
+        btnPipeline.classList.add(...inactiveClasses);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const overlay = document.getElementById('pipeline-overlay');
+        if (overlay && !overlay.classList.contains('hidden')) {
+          setActivePageView('portfolio');
+        }
+      }
+    });
   </script>
   <!-- Website Telemetry & Visitor Monitor Engine -->
   <script src="telemetry.js"></script>
