@@ -836,23 +836,26 @@
         filter: "url(#softGlow)"
       }, headG);
 
-      // Circular game/developer logo badge on the left of the pill
+      // Rounded-square game/developer logo badge matching portfolio header
       const iconX = -logoW / 2 + 44;
-      el("circle", {
-        cx: iconX,
-        cy: 0,
-        r: 27,
-        fill: "#0f172a",
-        stroke: "#f59e0b",
+      el("rect", {
+        x: iconX - 27,
+        y: -27,
+        width: 54,
+        height: 54,
+        rx: 15,
+        fill: "#261e0c",
+        stroke: "#b45309",
         "stroke-width": "2.4"
       }, headG);
 
       el("image", {
-        href: "assets/favicon-32x32.png",
-        x: iconX - 18,
-        y: -18,
-        width: 36,
-        height: 36
+        href: "assets/logo.png",
+        x: iconX - 20,
+        y: -20,
+        width: 40,
+        height: 40,
+        preserveAspectRatio: "xMidYMid meet"
       }, headG);
 
       el("text", {
