@@ -2044,7 +2044,7 @@
   </style>
 
   <!-- Floating Center 2-Page Switcher Pill + Hover Previews -->
-  <nav id="floating-page-pill" aria-label="Page Switcher" class="fixed bottom-4 left-4 sm:left-1/2 sm:-translate-x-1/2 sm:bottom-6 z-50">
+  <nav id="floating-page-pill" aria-label="Page Switcher" class="fixed bottom-4 left-4 sm:left-1/2 sm:-translate-x-1/2 sm:bottom-6 z-[70]">
     <div class="pill-breathe relative flex items-center gap-1 p-1.5 rounded-full bg-[#FDFBF7]/95 dark:bg-slate-900/95 backdrop-blur-md border-2 border-[#D9C8B4] dark:border-slate-700 shadow-2xl">
       <div class="relative group">
         <!-- Portfolio Image-Only Hover Preview -->
@@ -2074,7 +2074,7 @@
   </nav>
 
   <!-- Full-Screen Page 2 Overlay (Game Dev Snake Pipeline) -->
-  <div id="pipeline-overlay" class="hidden fixed inset-0 z-40 bg-[#070b12] flex flex-col">
+  <div id="pipeline-overlay" class="hidden fixed inset-0 z-[60] bg-[#070b12] flex flex-col overscroll-none">
     <iframe id="pipeline-iframe" title="Game Dev Pipeline — Skeletal Spine" class="w-full h-full border-0" loading="lazy"></iframe>
   </div>
 
@@ -3031,6 +3031,7 @@
           iframe.setAttribute('src', 'game_dev_snake_pipeline.html');
         }
         overlay.classList.remove('hidden');
+        document.documentElement.style.overflow = 'hidden';
         document.body.style.overflow = 'hidden';
 
         btnPipeline.classList.add(...activeClasses);
@@ -3039,6 +3040,7 @@
         btnPortfolio.classList.add(...inactiveClasses);
       } else {
         overlay.classList.add('hidden');
+        document.documentElement.style.overflow = '';
         document.body.style.overflow = '';
 
         btnPortfolio.classList.add(...activeClasses);
