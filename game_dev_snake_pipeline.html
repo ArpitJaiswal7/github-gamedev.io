@@ -57,6 +57,8 @@
       height: auto;
       display: block;
       overflow: visible;
+      pointer-events: none;
+      user-select: none;
     }
 
     .phase-group {
@@ -68,26 +70,12 @@
     }
 
     .joint-anchor {
-      cursor: pointer;
       outline: none;
-    }
-
-    .joint-anchor:hover .joint-ring {
-      transform: scale(1.12);
     }
 
     .joint-ring {
       transform-box: fill-box;
       transform-origin: center;
-      transition: transform 0.2s ease, filter 0.2s ease;
-    }
-
-    .rib-item .rib-chip {
-      transition: stroke-width 0.18s ease;
-    }
-
-    .rib-item:hover .rib-chip {
-      stroke-width: 2.8;
     }
 
     .nerve-pulse {
@@ -358,11 +346,11 @@
       el("feMergeNode", { in: "blur" }, merge);
       el("feMergeNode", { in: "SourceGraphic" }, merge);
 
-      // Spacious vertical layout matching full snake length with larger, clearly legible elements
+      // Compact vertical layout for major bone joints only
       const headY = 195;
-      let cursorY = 365;
-      const fixedRibSpanH = 264;
-      const phaseGap = 86;
+      let cursorY = 320;
+      const fixedRibSpanH = 120;
+      const phaseGap = 56;
 
       const phaseMeta = PIPELINE.map((phase, idx) => {
         const startY = cursorY;
@@ -523,131 +511,10 @@
         const ptB = mainSpinePath.getPointAtLength(Math.min(totalLen, anchorLen + 6));
         const anchorAngle = Math.atan2(ptB.y - ptA.y, ptB.x - ptA.x) * (180 / Math.PI) + 90;
 
-        const ribAttachPts = sampleSegmentPoints(mainSpinePath, segStartLen, segEndLen, pm.terms.length);
-        const baseChipX = pm.ribSide > 0 ? anchorPt.x + 114 : anchorPt.x - 114;
-
-        pm.terms.forEach((term, ri) => {
-          const att = ribAttachPts[ri];
-          const targetY = pm.startY + 14 + (ri + 0.5) * ((pm.ribSpanH - 28) / pm.terms.length);
-          const archOffset = Math.sin((ri / Math.max(1, pm.terms.length - 1)) * Math.PI) * 24;
-          const knuckleX = baseChipX + pm.ribSide * archOffset;
-          const knuckleY = targetY;
-
-          const ctrl1X = att.x + pm.ribSide * (50 + archOffset * 0.45);
-          const ctrl1Y = att.y - 16;
-          const ctrl2X = knuckleX - pm.ribSide * 38;
-          const ctrl2Y = knuckleY + 8;
-
-          const ribG = el("g", { class: "rib-item", "data-phase": pm.id }, gPhase);
-
-          // Rib shadow
-          el("path", {
-            d: `M ${att.x.toFixed(1)} ${att.y.toFixed(1)} C ${ctrl1X.toFixed(1)} ${ctrl1Y.toFixed(1)}, ${ctrl2X.toFixed(1)} ${ctrl2Y.toFixed(1)}, ${knuckleX.toFixed(1)} ${knuckleY.toFixed(1)}`,
-            fill: "none",
-            stroke: "var(--bone-shadow)",
-            "stroke-width": 7,
-            "stroke-linecap": "round",
-            transform: "translate(0, 3)"
-          }, ribG);
-
-          // Rib bone
-          el("path", {
-            d: `M ${att.x.toFixed(1)} ${att.y.toFixed(1)} C ${ctrl1X.toFixed(1)} ${ctrl1Y.toFixed(1)}, ${ctrl2X.toFixed(1)} ${ctrl2Y.toFixed(1)}, ${knuckleX.toFixed(1)} ${knuckleY.toFixed(1)}`,
-            fill: "none",
-            stroke: "var(--rib)",
-            "stroke-width": 4,
-            "stroke-linecap": "round",
-            opacity: "0.94"
-          }, ribG);
-
-          // Mid-rib joint bead
-          const midRibX = 0.125 * att.x + 0.375 * ctrl1X + 0.375 * ctrl2X + 0.125 * knuckleX;
-          const midRibY = 0.125 * att.y + 0.375 * ctrl1Y + 0.375 * ctrl2Y + 0.125 * knuckleY;
-          el("circle", {
-            cx: midRibX.toFixed(1),
-            cy: midRibY.toFixed(1),
-            r: 4,
-            fill: "var(--bone)",
-            stroke: "var(--bone-dark)",
-            "stroke-width": "1.2"
-          }, ribG);
-
-          // Socket joint on spine
-          el("circle", {
-            cx: att.x.toFixed(1),
-            cy: att.y.toFixed(1),
-            r: 5.5,
-            fill: pm.color,
-            stroke: "var(--bone)",
-            "stroke-width": "1.6"
-          }, ribG);
-
-          // Outer rib knuckle joint
-          el("circle", {
-            cx: knuckleX.toFixed(1),
-            cy: knuckleY.toFixed(1),
-            r: 7.4,
-            fill: "var(--bone)",
-            stroke: pm.color,
-            "stroke-width": "3"
-          }, ribG);
-
-          // Insert text first so we can measure its exact rendered width
-          const pillGap = 16;
-          const pillH = 44;
-          const padX = 22;
-
-          const pillRect = el("rect", {
-            class: "rib-chip",
-            x: 0,
-            y: knuckleY - pillH / 2,
-            width: 100,
-            height: pillH,
-            rx: pillH / 2,
-            fill: "var(--chip-bg)",
-            stroke: pm.color,
-            "stroke-opacity": "0.72",
-            "stroke-width": "2"
-          }, ribG);
-
-          const textEl = el("text", {
-            x: 0,
-            y: knuckleY + 7,
-            "text-anchor": "middle",
-            "font-size": "20",
-            "font-weight": "700",
-            fill: "var(--chip-text)",
-            "letter-spacing": "0.01em"
-          }, ribG);
-          textEl.textContent = term;
-
-          const measuredW = Math.ceil(textEl.getComputedTextLength());
-          const pillW = measuredW + padX * 2;
-          const pillX = pm.ribSide > 0 ? knuckleX + pillGap : knuckleX - pillGap - pillW;
-
-          pillRect.setAttribute("x", String(pillX));
-          pillRect.setAttribute("width", String(pillW));
-          textEl.setAttribute("x", String(pillX + pillW / 2));
-
-          const bridge = el("line", {
-            x1: knuckleX + pm.ribSide * 7.4,
-            y1: knuckleY,
-            x2: pm.ribSide > 0 ? pillX : pillX + pillW,
-            y2: knuckleY,
-            stroke: pm.color,
-            "stroke-width": "2.4",
-            opacity: "0.85"
-          });
-          ribG.insertBefore(bridge, pillRect);
-        });
-
-        // Major vertebra bone joint (scaled up ~1.55x)
+        // Major vertebra bone joint only (non-interactable)
         const vG = el("g", {
           class: "joint-anchor",
-          transform: `translate(${anchorPt.x.toFixed(1)}, ${anchorPt.y.toFixed(1)})`,
-          tabindex: "0",
-          role: "button",
-          "aria-label": `${pm.code} ${pm.label}`
+          transform: `translate(${anchorPt.x.toFixed(1)}, ${anchorPt.y.toFixed(1)})`
         }, gVertPhase);
 
         el("path", {
@@ -678,16 +545,6 @@
           "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace",
           fill: pm.color
         }, vG).textContent = pm.code;
-
-        vG.addEventListener("click", () => {
-          setActivePhase(activePhaseId === pm.id ? null : pm.id);
-        });
-        vG.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setActivePhase(activePhaseId === pm.id ? null : pm.id);
-          }
-        });
 
         // Major aspect nameplate badge (exact text-measured width, big crisp typography)
         const badgeSide = pm.spineSide;
@@ -919,78 +776,86 @@
         "letter-spacing": "0.08em"
       }, tipG).textContent = "LTV · ROAS · RETENTION · DAU";
 
-      // --- HEAD / SERPENT SKULL — PROJECT START ---
+      // --- HEAD / DEVELOPER & GAME LOGO ICON PILL ---
       const headG = el("g", { transform: `translate(${CENTER_X}, ${headY})` }, layerHead);
-      const skullScale = el("g", { transform: "scale(1.38)" }, headG);
 
-      el("path", {
-        d: "M 0 -58 C 36 -54, 62 -28, 56 8 C 52 28, 34 46, 0 54 C -34 46, -52 28, -56 8 C -62 -28, -36 -54, 0 -58 Z",
-        fill: "var(--bone-shadow)",
-        transform: "translate(0, 6)"
-      }, skullScale);
-
-      el("path", {
-        d: "M 0 -60 C 38 -56, 62 -28, 55 10 C 48 34, 28 48, 0 54 C -28 48, -48 34, -55 10 C -62 -28, -38 -56, 0 -60 Z",
-        fill: "var(--bone)",
-        stroke: "var(--bone-dark)",
-        "stroke-width": "2"
-      }, skullScale);
-
-      el("path", {
-        d: "M -36 -18 Q -18 -34, 0 -22 Q 18 -34, 36 -18",
-        fill: "none",
-        stroke: "var(--bone-dark)",
-        "stroke-width": "2.4",
-        "stroke-linecap": "round"
-      }, skullScale);
-
-      el("line", { x1: 0, y1: -50, x2: 0, y2: 26, stroke: "var(--bone-dark)", "stroke-width": "1.6", opacity: "0.7" }, skullScale);
-
-      el("path", { d: "M -24 38 L -18 58 L -10 42 Z", fill: "var(--bone)", stroke: "var(--bone-dark)", "stroke-width": "1.2" }, skullScale);
-      el("path", { d: "M 24 38 L 18 58 L 10 42 Z", fill: "var(--bone)", stroke: "var(--bone-dark)", "stroke-width": "1.2" }, skullScale);
-
-      el("ellipse", { cx: -22, cy: -2, rx: 12, ry: 15, fill: "#0b1019", stroke: "#f59e0b", "stroke-width": "1.8" }, skullScale);
-      el("ellipse", { cx: 22, cy: -2, rx: 12, ry: 15, fill: "#0b1019", stroke: "#f59e0b", "stroke-width": "1.8" }, skullScale);
-
-      el("circle", { class: "skull-eye", cx: -22, cy: -1, r: 4.5, fill: "#f59e0b", filter: "url(#softGlow)" }, skullScale);
-      el("circle", { class: "skull-eye", cx: 22, cy: -1, r: 4.5, fill: "#f59e0b", filter: "url(#softGlow)" }, skullScale);
-
-      el("ellipse", { cx: -6, cy: 20, rx: 3, ry: 5, fill: "#0b1019", opacity: "0.85" }, skullScale);
-      el("ellipse", { cx: 6, cy: 20, rx: 3, ry: 5, fill: "#0b1019", opacity: "0.85" }, skullScale);
-
-      const stW = 370;
-      const stH = 72;
+      const logoW = 410;
+      const logoH = 82;
       el("rect", {
-        x: -stW / 2,
-        y: -172,
-        width: stW,
-        height: stH,
-        rx: 36,
+        x: -logoW / 2,
+        y: -logoH / 2,
+        width: logoW,
+        height: logoH,
+        rx: 41,
         fill: "var(--badge-bg)",
         stroke: "#f59e0b",
         "stroke-width": "3.2",
         filter: "url(#softGlow)"
       }, headG);
+
+      // Circular game/developer logo badge on the left of the pill
+      const iconX = -logoW / 2 + 44;
+      el("circle", {
+        cx: iconX,
+        cy: 0,
+        r: 27,
+        fill: "#0f172a",
+        stroke: "#f59e0b",
+        "stroke-width": "2.4"
+      }, headG);
+
+      el("image", {
+        href: "assets/favicon-32x32.png",
+        x: iconX - 18,
+        y: -18,
+        width: 36,
+        height: 36
+      }, headG);
+
+      el("text", {
+        x: iconX + 42,
+        y: -6,
+        "text-anchor": "start",
+        "font-size": "21",
+        "font-weight": "800",
+        fill: "var(--text)",
+        "letter-spacing": "0.02em"
+      }, headG).textContent = "ARPIT JAISWAL";
+
+      el("text", {
+        x: iconX + 42,
+        y: 18,
+        "text-anchor": "start",
+        "font-size": "12.5",
+        "font-weight": "700",
+        "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace",
+        fill: "#f59e0b",
+        "letter-spacing": "0.08em"
+      }, headG).textContent = "UNITY & GAMEPLAY PIPELINE";
+
+      const stW = 340;
+      const stH = 56;
+      el("rect", {
+        x: -stW / 2,
+        y: -134,
+        width: stW,
+        height: stH,
+        rx: 28,
+        fill: "var(--badge-bg)",
+        stroke: "#f59e0b",
+        "stroke-width": "2.4",
+        opacity: "0.95"
+      }, headG);
       el("text", {
         x: 0,
-        y: -140,
+        y: -100,
         "text-anchor": "middle",
-        "font-size": "21",
+        "font-size": "16.5",
         "font-weight": "800",
         "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace",
         "letter-spacing": "0.14em",
         fill: "#f59e0b"
-      }, headG).textContent = "PROJECT START";
-      el("text", {
-        x: 0,
-        y: -115,
-        "text-anchor": "middle",
-        "font-size": "14.5",
-        "font-weight": "700",
-        "font-family": "ui-monospace, SFMono-Regular, Menlo, monospace",
-        fill: "var(--muted)",
-        "letter-spacing": "0.1em"
-      }, headG).textContent = "C0 · ATLAS ORIGIN";
+      }, headG).textContent = "C0 · PROJECT START";
     }
 
     buildDiagram();
